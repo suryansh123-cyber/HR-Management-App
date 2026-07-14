@@ -2,7 +2,7 @@ import React, { useState, useEffect, useContext } from 'react';
 import { AuthContext } from '../../context/AuthContext';
 import { ThemeContext } from '../../context/ThemeContext';
 import apiFetch from '../../utils/api';
-import { Bell, CheckCircle, Clock, XCircle, Info } from 'lucide-react';
+import { Bell, CheckCircle, XCircle, Info } from 'lucide-react';
 
 const NotificationsPage = () => {
     const { user } = useContext(AuthContext);

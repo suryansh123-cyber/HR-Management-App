@@ -13,7 +13,7 @@ const LeaveManagement = () => {
     const [pending, setPending] = useState([]);
     const [loading, setLoading] = useState(true);
 
-    const fetchData = async () => {
+    const fetchData = React.useCallback(async () => {
         try {
             setLoading(true);
             if (user.role === 'OWNER') {
@@ -28,12 +28,11 @@ const LeaveManagement = () => {
         } finally {
             setLoading(false);
         }
-    };
-
-    useEffect(() => {
-        fetchData();
     }, [user.role]);
 
+    useEffect(() => {
+    fetchData();
+}, [fetchData]);
     const handleAction = async (id, action) => {
         try {
             const response = await apiFetch(`http://localhost:5000/api/leave/${id}/${action}`, { method: 'POST' });

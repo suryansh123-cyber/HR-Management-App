@@ -3,7 +3,6 @@ import { ThemeContext } from '../../context/ThemeContext';
 import apiFetch from '../../utils/api';
 import toast from 'react-hot-toast';
 import {
-    Users,
     Star,
     Trash2,
     Mail,

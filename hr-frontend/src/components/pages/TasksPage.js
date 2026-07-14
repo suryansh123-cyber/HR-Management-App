@@ -11,9 +11,7 @@ import {
     User,
     AlertCircle,
     CheckCircle2,
-    Search,
-    ChevronRight,
-    MessageSquare
+    Search
 } from 'lucide-react';
 
 const TasksPage = () => {
@@ -38,7 +36,7 @@ const TasksPage = () => {
     const [completionData, setCompletionData] = useState({ taskId: null, text: '' });
     const [searchTerm, setSearchTerm] = useState('');
 
-    const fetchData = async () => {
+    const fetchData = React.useCallback(async () => {
         try {
             setLoading(true);
             const endpoint = user.role === 'OWNER' ? 'http://localhost:5000/api/tasks/all' : 'http://localhost:5000/api/tasks/my';
@@ -54,12 +52,11 @@ const TasksPage = () => {
         } finally {
             setLoading(false);
         }
-    };
-
-    useEffect(() => {
-        fetchData();
     }, [user.role]);
 
+   useEffect(() => {
+    fetchData();
+}, [fetchData]);
     const handleAssignTask = async (e) => {
         e.preventDefault();
         if (!newTask.assignedTo) return toast.error("Please select an employee");
