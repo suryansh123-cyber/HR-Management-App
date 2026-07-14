@@ -1,9 +1,9 @@
-import React, { useState, useEffect, useContext } from 'react';
+import React, { useState, useEffect, useContext, useCallback } from 'react';
 import { AuthContext } from '../../context/AuthContext';
 import { ThemeContext } from '../../context/ThemeContext';
 import apiFetch from '../../utils/api';
 import toast from 'react-hot-toast';
-import { FileText, Upload, CheckCircle, Clock, Search, Eye } from 'lucide-react';
+import { FileText, Upload, CheckCircle, Search, Eye } from 'lucide-react';
 
 const DocumentsPage = () => {
     const { user } = useContext(AuthContext);
@@ -13,26 +13,33 @@ const DocumentsPage = () => {
     const [loading, setLoading] = useState(true);
     const [uploading, setUploading] = useState({ AADHAAR: false, PAN: false });
 
-    const fetchData = async () => {
-        try {
-            setLoading(true);
-            if (user.role === 'OWNER') {
-                const response = await apiFetch('http://localhost:5000/api/onboarding/all');
-                if (response.success) setAllDocs(response.data);
-            } else {
-                const response = await apiFetch('http://localhost:5000/api/onboarding/my');
-                if (response.success) setMyDocs(response.data);
+    const fetchData = useCallback(async () => {
+    try {
+        setLoading(true);
+
+        if (user.role === 'OWNER') {
+            const response = await apiFetch('http://localhost:5000/api/onboarding/all');
+
+            if (response.success) {
+                setAllDocs(response.data);
             }
-        } catch (err) {
-            toast.error("Failed to load documents");
-        } finally {
-            setLoading(false);
+        } else {
+            const response = await apiFetch('http://localhost:5000/api/onboarding/my');
+
+            if (response.success) {
+                setMyDocs(response.data);
+            }
         }
-    };
+    } catch (err) {
+        toast.error("Failed to load documents");
+    } finally {
+        setLoading(false);
+    }
+}, [user.role]);
 
     useEffect(() => {
-        fetchData();
-    }, [user.role]);
+    fetchData();
+}, [fetchData]);
 
     const handleFileUpload = async (e, type) => {
         const file = e.target.files[0];

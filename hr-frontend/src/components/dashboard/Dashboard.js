@@ -7,10 +7,8 @@ import {
     Calendar,
     Clock,
     CheckCircle,
-    XCircle,
     TrendingUp,
     AlertCircle,
-    ListTodo,
     CheckSquare
 } from 'lucide-react';
 import toast from 'react-hot-toast';
