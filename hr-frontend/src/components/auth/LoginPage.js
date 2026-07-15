@@ -37,7 +37,6 @@ export default function LoginPage() {
         loginButtonRef.current.style.setProperty('--mouse-y', `${y}px`);
     };
 
-
     useEffect(() => {
         if (isRegistering) {
             setError('');
@@ -127,177 +126,194 @@ export default function LoginPage() {
             <button className="theme-toggle-btn" onClick={toggleTheme} title="Toggle Theme">
                 {theme === 'dark' ? '🌙' : '☀️'}
             </button>
-            <div className="bg-glow-1"></div>
-            <div className="bg-glow-2"></div>
 
-            <div className={`login-card ${theme === 'light' ? 'rainbow-border-light' : 'rainbow-border-dark'}`}>
-                <div className="login-header">
-                    <div className="login-logo-container">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
-                            <circle cx="9" cy="7" r="4"></circle>
-                            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
-                            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
-                        </svg>
+            {/* Left showcase panel */}
+            <div className="login-showcase-panel">
+                <div className="showcase-overlay"></div>
+                <div className="showcase-content">
+                    <div className="showcase-hashtags">
+                        <span>#Efficient</span>
+                        <span className="accent">#Secure</span>
+                        <span>#Scalable</span>
                     </div>
-                    <h1 className="login-title">{isRegistering ? 'Create Account' : 'Welcome Back'}</h1>
-                    <p className="login-subtitle">
-                        {isRegistering
-                            ? 'Join our team management platform'
-                            : 'Login to manage your team effortlessly'}
-                    </p>
                 </div>
+                <p className="showcase-tagline">
+                    Simplifying HR operations with a <span className="accent">modern</span>, secure, and
+                    efficient management platform
+                </p>
+            </div>
 
-                {error && <div className="error-message">{error}</div>}
-                {successMessage && <div className="success-message">{successMessage}</div>}
+            {/* Right form panel */}
+            <div className="login-form-panel">
+                <div className="login-card">
+                    <div className="login-header">
+                        <div className="login-logo-container">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                                <circle cx="9" cy="7" r="4"></circle>
+                                <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                            </svg>
+                        </div>
+                        <h1 className="login-title">{isRegistering ? 'Create Account' : 'Welcome Back'}</h1>
+                        <p className="login-subtitle">
+                            {isRegistering
+                                ? 'Join our team management platform'
+                                : 'Login to manage your team effortlessly'}
+                        </p>
+                    </div>
 
-                {isRegistering ? (
-                    <form onSubmit={handleRegisterSubmit}>
-                        <div className="form-group">
-                            <label className="form-label">First Name</label>
-                            <input
-                                type="text"
-                                className="form-input"
-                                value={regFirstName}
-                                onChange={(e) => setRegFirstName(e.target.value)}
-                                placeholder="Your first name"
-                                required
-                                disabled={loading}
-                            />
-                        </div>
-                        <div className="form-group">
-                            <label className="form-label">Last Name</label>
-                            <input
-                                type="text"
-                                className="form-input"
-                                value={regLastName}
-                                onChange={(e) => setRegLastName(e.target.value)}
-                                placeholder="Your last name"
-                                required
-                                disabled={loading}
-                            />
-                        </div>
-                        <div className="form-group">
-                            <label className="form-label">Email Address</label>
-                            <input
-                                type="email"
-                                className="form-input"
-                                value={regEmail}
-                                onChange={(e) => setRegEmail(e.target.value)}
-                                placeholder="name@company.com"
-                                required
-                                disabled={loading}
-                            />
-                        </div>
-                        <div className="form-group">
-                            <label className="form-label">Phone Number</label>
-                            <input
-                                type="text"
-                                className="form-input"
-                                value={regPhone}
-                                onChange={(e) => setRegPhone(e.target.value)}
-                                placeholder="Your phone number"
-                                required
-                                disabled={loading}
-                            />
-                        </div>
-                        <div className="form-group">
-                            <label className="form-label">Aadhaar Number</label>
-                            <input
-                                type="text"
-                                className="form-input"
-                                value={regAadhaar}
-                                onChange={(e) => setRegAadhaar(e.target.value)}
-                                placeholder="12-digit Aadhaar"
-                                required
-                                disabled={loading}
-                            />
-                        </div>
-                        <div className="form-group">
-                            <label className="form-label">Create Password</label>
-                            <input
-                                type="password"
-                                className="form-input"
-                                value={regPassword}
-                                onChange={(e) => setRegPassword(e.target.value)}
-                                placeholder="Choose a strong password"
-                                required
-                                disabled={loading}
-                            />
-                        </div>
-                        <div className="form-group">
-                            <label className="form-label">Confirm Password</label>
-                            <input
-                                type="password"
-                                className="form-input"
-                                value={regConfirmPassword}
-                                onChange={(e) => setRegConfirmPassword(e.target.value)}
-                                placeholder="Repeat your password"
-                                required
-                                disabled={loading}
-                            />
-                        </div>
+                    {error && <div className="error-message">{error}</div>}
+                    {successMessage && <div className="success-message">{successMessage}</div>}
 
+                    {isRegistering ? (
+                        <form onSubmit={handleRegisterSubmit}>
+                            <div className="form-group">
+                                <label className="form-label">First Name</label>
+                                <input
+                                    type="text"
+                                    className="form-input"
+                                    value={regFirstName}
+                                    onChange={(e) => setRegFirstName(e.target.value)}
+                                    placeholder="Your first name"
+                                    required
+                                    disabled={loading}
+                                />
+                            </div>
+                            <div className="form-group">
+                                <label className="form-label">Last Name</label>
+                                <input
+                                    type="text"
+                                    className="form-input"
+                                    value={regLastName}
+                                    onChange={(e) => setRegLastName(e.target.value)}
+                                    placeholder="Your last name"
+                                    required
+                                    disabled={loading}
+                                />
+                            </div>
+                            <div className="form-group">
+                                <label className="form-label">Email Address</label>
+                                <input
+                                    type="email"
+                                    className="form-input"
+                                    value={regEmail}
+                                    onChange={(e) => setRegEmail(e.target.value)}
+                                    placeholder="name@company.com"
+                                    required
+                                    disabled={loading}
+                                />
+                            </div>
+                            <div className="form-group">
+                                <label className="form-label">Phone Number</label>
+                                <input
+                                    type="text"
+                                    className="form-input"
+                                    value={regPhone}
+                                    onChange={(e) => setRegPhone(e.target.value)}
+                                    placeholder="Your phone number"
+                                    required
+                                    disabled={loading}
+                                />
+                            </div>
+                            <div className="form-group">
+                                <label className="form-label">Aadhaar Number</label>
+                                <input
+                                    type="text"
+                                    className="form-input"
+                                    value={regAadhaar}
+                                    onChange={(e) => setRegAadhaar(e.target.value)}
+                                    placeholder="12-digit Aadhaar"
+                                    required
+                                    disabled={loading}
+                                />
+                            </div>
+                            <div className="form-group">
+                                <label className="form-label">Create Password</label>
+                                <input
+                                    type="password"
+                                    className="form-input"
+                                    value={regPassword}
+                                    onChange={(e) => setRegPassword(e.target.value)}
+                                    placeholder="Choose a strong password"
+                                    required
+                                    disabled={loading}
+                                />
+                            </div>
+                            <div className="form-group">
+                                <label className="form-label">Confirm Password</label>
+                                <input
+                                    type="password"
+                                    className="form-input"
+                                    value={regConfirmPassword}
+                                    onChange={(e) => setRegConfirmPassword(e.target.value)}
+                                    placeholder="Repeat your password"
+                                    required
+                                    disabled={loading}
+                                />
+                            </div>
+
+                            <button
+                                type="submit"
+                                className="login-button water-effect"
+                                disabled={loading}
+                                ref={loginButtonRef}
+                                onMouseMove={handleMouseMove}
+                            >
+                                {loading ? 'Creating account...' : 'Create Account'}
+                            </button>
+                        </form>
+                    ) : (
+                        <form onSubmit={handleLoginSubmit}>
+                            <div className="form-group">
+                                <label className="form-label" htmlFor="email">Email Address</label>
+                                <input
+                                    type="email"
+                                    id="email"
+                                    className="form-input"
+                                    value={email}
+                                    onChange={(e) => setEmail(e.target.value)}
+                                    placeholder="your@email.com"
+                                    disabled={loading}
+                                />
+                            </div>
+
+                            <div className="form-group">
+                                <label className="form-label" htmlFor="password">Password</label>
+                                <input
+                                    type="password"
+                                    id="password"
+                                    className="form-input"
+                                    value={password}
+                                    onChange={(e) => setPassword(e.target.value)}
+                                    placeholder="Enter your password"
+                                    disabled={loading}
+                                />
+                            </div>
+
+                            <button
+                                type="submit"
+                                className="login-button water-effect"
+                                disabled={loading}
+                                ref={loginButtonRef}
+                                onMouseMove={handleMouseMove}
+                            >
+                                {loading ? 'Signing in...' : 'Sign In'}
+                            </button>
+                        </form>
+                    )}
+
+                    <div className="footer-text">
+                        {isRegistering ? 'Already have an account?' : 'New to HR Manager?'}
+                        <br />
                         <button
-                            type="submit"
-                            className="login-button water-effect"
+                            className="footer-link"
+                            onClick={() => setIsRegistering(!isRegistering)}
                             disabled={loading}
-                            ref={loginButtonRef}
-                            onMouseMove={handleMouseMove}
                         >
-                            {loading ? 'Creating account...' : 'Create Account'}
+                            {isRegistering ? 'Back to Login' : 'Create an account'}
                         </button>
-                    </form>
-                ) : (
-                    <form onSubmit={handleLoginSubmit}>
-                        <div className="form-group">
-                            <label className="form-label" htmlFor="email">Email Address</label>
-                            <input
-                                type="email"
-                                id="email"
-                                className="form-input"
-                                value={email}
-                                onChange={(e) => setEmail(e.target.value)}
-                                placeholder="your@email.com"
-                                disabled={loading}
-                            />
-                        </div>
-
-                        <div className="form-group">
-                            <label className="form-label" htmlFor="password">Password</label>
-                            <input
-                                type="password"
-                                id="password"
-                                className="form-input"
-                                value={password}
-                                onChange={(e) => setPassword(e.target.value)}
-                                placeholder="Enter your password"
-                                disabled={loading}
-                            />
-                        </div>
-
-                        <button
-                            type="submit"
-                            className="login-button water-effect"
-                            disabled={loading}
-                            ref={loginButtonRef}
-                            onMouseMove={handleMouseMove}
-                        >
-                            {loading ? 'Signing in...' : 'Sign In'}
-                        </button>
-                    </form>
-                )}
-
-                <div className="footer-text">
-                    {isRegistering ? 'Already have an account?' : 'New to HR Manager?'}
-                    <br />
-                    <button
-                        className="footer-link"
-                        onClick={() => setIsRegistering(!isRegistering)}
-                        disabled={loading}
-                    >
-                        {isRegistering ? 'Back to Login' : 'Create an account'}
-                    </button>
+                    </div>
                 </div>
             </div>
         </div>
